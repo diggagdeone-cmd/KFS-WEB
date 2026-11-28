@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher Portal — Kings Foundation Schools</title>
+
+</head>
+<body>
+
+
+<style>
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f4f6fa; color: #1c2230; }
+  a { color: inherit; text-decoration: none; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 11px 14px; font-size: 14px; }
+  th { font-weight: 600; color: #4b5563; border-bottom: 1px solid #e2e5ea; font-size: 13px; }
+  td { border-bottom: 1px solid #edf0f4; }
+  select, input { font: inherit; box-sizing: border-box; }
+  .card { background: #fff; border: 1px solid #e3e8f0; border-radius: 14px; }
+  .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .nav a { display: block; padding: 11px 12px; border-radius: 8px; color: #c9d7ea; font-size: 14px; }
+  .nav a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .nav a.on { background: rgba(255,255,255,0.14); color: #fff; font-weight: 600; }
+  .sel { padding: 9px 12px; border-radius: 8px; border: 1px solid #d7dbe1; background: #fff; font-size: 14px; }
+  .rate { width: 64px; padding: 7px 8px; border-radius: 8px; border: 1px solid #d7dbe1; background: #fff; font-size: 14px; text-align: center; }
+  .btn { padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; display: inline-block; }
+  .btn-primary { background: #1565c0; color: #fff; }
+  .btn-ghost { border: 1px solid #d7dbe1; color: #1c2230; }
+  .view { display: none; }
+  #dashboard { display: flex; }
+  body:has(.view:target) #dashboard { display: none; }
+  .view:target { display: flex; }
+  .stat-label { font-size: 13px; color: #4b5563; }
+  .stat-value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+</style>
+
+
+<div style="display: flex; min-height: 100vh">
+
+  <aside style="width: 240px; flex-shrink: 0; background: #0c2a52; color: #fff; padding: 28px 20px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <img src="images/polished-logo.png" alt="" style="width: 32px; height: 32px">
+      <span style="font-size: 15px; font-weight: 700">Kings Foundation</span>
+    </div>
+    <nav class="nav" style="display: flex; flex-direction: column; gap: 4px">
+      <a href="#dashboard" class="on">Dashboard</a>
+      <a href="#monthly">Monthly assessments</a>
+      <a href="#attendance">Attendance</a>
+      <a href="#classbook">Classbook</a>
+      <a href="#finals">Final exams</a>
+      <a href="#history">Upload history</a>
+      <a href="#reports">Student reports</a>
+    </nav>
+    <div style="margin-top: auto; font-size: 13px; color: #9fb3d1">
+      <div style="color: #fff; font-weight: 600">Mr. Otieno</div>
+      <div>Class Teacher, Form 4 East</div>
+    </div>
+  </aside>
+
+  <main style="flex: 1; min-width: 0; padding: 36px 40px 56px">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view" style="flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #1565c0">Teacher Portal</span>
+          <h1 style="margin: 0; font-size: 28px; font-weight: 700">Good morning, Mr. Otieno</h1>
+          <span style="font-size: 14px; color: #4b5563">Form 4 East · Term 3 · November 2026</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+        <div class="card" style="padding: 20px"><div class="stat-label">Students in class</div><div class="stat-value">42</div><div class="stat-label" style="margin-top: 4px">Form 4 East</div></div>
+        <div class="card" style="padding: 20px"><div class="stat-label">Monthly uploads</div><div class="stat-value">5 / 7</div><div class="stat-label" style="margin-top: 4px; color: #b45309">2 subjects due</div></div>
+        <div class="card" style="padding: 20px"><div class="stat-label">Final ratings complete</div><div class="stat-value">38 / 42</div><div class="stat-label" style="margin-top: 4px">Students rated</div></div>
+        <div class="card" style="padding: 20px"><div class="stat-label">Rows flagged</div><div class="stat-value" style="color: #b42318">3</div><div class="stat-label" style="margin-top: 4px; color: #b42318">Fix before publishing</div></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px">
+
+        <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <h2 style="margin: 0; font-size: 17px; font-weight: 700">Class average by subject</h2>
+            <span class="stat-label">Term 3 · midterm</span>
+          </div>
+          <svg viewBox="0 0 560 250" width="100%" role="img" aria-label="Class average by subject: Mathematics 76, English 83, Kiswahili 72, Biology 79, Chemistry 71, Physics 74, History 86">
+            <g stroke="#e8ecf2" stroke-width="1">
+              <line x1="20" y1="30" x2="540" y2="30"/><line x1="20" y1="68" x2="540" y2="68"/><line x1="20" y1="106" x2="540" y2="106"/><line x1="20" y1="144" x2="540" y2="144"/><line x1="20" y1="182" x2="540" y2="182"/>
+            </g>
+            <line x1="20" y1="220" x2="540" y2="220" stroke="#c9d2de"/>
+            <g fill="#1565c0">
+              <rect x="22" y="68" width="48" height="152" rx="6"/>
+              <rect x="98" y="54" width="48" height="166" rx="6"/>
+              <rect x="174" y="76" width="48" height="144" rx="6"/>
+              <rect x="250" y="62" width="48" height="158" rx="6"/>
+              <rect x="326" y="78" width="48" height="142" rx="6"/>
+              <rect x="402" y="72" width="48" height="148" rx="6"/>
+              <rect x="478" y="48" width="48" height="172" rx="6"/>
+            </g>
+            <g font-size="12" fill="#4b5563" text-anchor="middle">
+              <text x="46" y="240">Maths</text><text x="122" y="240">English</text><text x="198" y="240">Kiswahili</text><text x="274" y="240">Biology</text><text x="350" y="240">Chemistry</text><text x="426" y="240">Physics</text><text x="502" y="240">History</text>
+            </g>
+            <g font-size="12" font-weight="600" fill="#1c2230" text-anchor="middle">
+              <text x="46" y="60">76</text><text x="122" y="46">83</text><text x="198" y="68">72</text><text x="274" y="54">79</text><text x="350" y="70">71</text><text x="426" y="64">74</text><text x="502" y="40">86</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 700">Monthly upload progress</h2>
+          <div style="display: flex; align-items: center; gap: 22px">
+            <svg viewBox="0 0 120 120" width="130" height="130" role="img" aria-label="5 of 7 subjects uploaded">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#e8ecf2" stroke-width="12"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#1565c0" stroke-width="12" stroke-linecap="round" stroke-dasharray="215 302" transform="rotate(-90 60 60)"/>
+              <text x="60" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#1c2230">5/7</text>
+            </svg>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+              <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #1565c0"></span>Uploaded (5)</span>
+              <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #e8ecf2"></span>Still due (2)</span>
+              <span style="color: #4b5563; margin-top: 4px">Kiswahili and Chemistry for November</span>
+            </div>
+          </div>
+          <div style="border-top: 1px solid #edf0f4; padding-top: 14px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Final ratings</span><span style="font-weight: 600">38 of 42</span></div>
+            <div style="height: 8px; border-radius: 999px; background: #e8ecf2; overflow: hidden"><div style="width: 90%; height: 100%; background: #1565c0"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 700">Class conduct trend</h2>
+          <div style="display: flex; gap: 18px; font-size: 13px">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 3px; background: #1565c0"></span>Attendance</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 3px; background: #0ea5e9"></span>Punctuality</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 3px; background: #16a34a"></span>Behaviour</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 560 250" width="100%" role="img" aria-label="Class conduct averages on a 1 to 5 scale from August to November">
+          <g stroke="#e8ecf2" stroke-width="1" font-size="11" fill="#9aa4b2">
+            <line x1="40" y1="30" x2="540" y2="30"/><text x="14" y="34">5</text>
+            <line x1="40" y1="68" x2="540" y2="68"/><text x="14" y="72">4</text>
+            <line x1="40" y1="106" x2="540" y2="106"/><text x="14" y="110">3</text>
+            <line x1="40" y1="144" x2="540" y2="144"/><text x="14" y="148">2</text>
+            <line x1="40" y1="182" x2="540" y2="182"/><text x="14" y="186">1</text>
+          </g>
+          <polyline fill="none" stroke="#16a34a" stroke-width="3" stroke-linejoin="round" points="100,52.8 240,45.2 380,49 520,45.2"/>
+          <polyline fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linejoin="round" points="100,71.8 240,64.2 380,68 520,56.6"/>
+          <polyline fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round" points="100,60.4 240,49 380,52.8 520,41.4"/>
+          <g fill="#1565c0"><circle cx="100" cy="60.4" r="4"/><circle cx="240" cy="49" r="4"/><circle cx="380" cy="52.8" r="4"/><circle cx="520" cy="41.4" r="4"/></g>
+          <g fill="#0ea5e9"><circle cx="100" cy="71.8" r="4"/><circle cx="240" cy="64.2" r="4"/><circle cx="380" cy="68" r="4"/><circle cx="520" cy="56.6" r="4"/></g>
+          <g fill="#16a34a"><circle cx="100" cy="52.8" r="4"/><circle cx="240" cy="45.2" r="4"/><circle cx="380" cy="49" r="4"/><circle cx="520" cy="45.2" r="4"/></g>
+          <g font-size="12" fill="#4b5563" text-anchor="middle"><text x="100" y="206">August</text><text x="240" y="206">September</text><text x="380" y="206">October</text><text x="520" y="206">November</text></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- MONTHLY ASSESSMENTS -->
+    <section id="monthly" class="view card" style="padding: 26px; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #1565c0">End-of-month assessments</span>
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">Upload this month's assignment scores</h2>
+        <span style="font-size: 13px; color: #4b5563">One Excel file per subject, each month. Assignment scores only. Behaviour, punctuality and attendance are rated at final exams.</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; font-weight: 600; color: #4b5563">Class</label><select class="sel"><option>Form 4 East</option><option>Form 3 West</option></select></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; font-weight: 600; color: #4b5563">Subject</label><select class="sel"><option>Mathematics</option><option>English</option><option>Biology</option></select></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; font-weight: 600; color: #4b5563">Month</label><select class="sel"><option>November 2026</option><option>October 2026</option></select></div>
+      </div>
+      <div style="border: 2px dashed #9dbbe0; border-radius: 12px; background: #f5f9ff; padding: 32px 20px; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center">
+        <span style="font-size: 15px; font-weight: 600">Drop the November Mathematics file here</span>
+        <span style="font-size: 13px; color: #4b5563">.xlsx or .csv · uses the monthly template</span>
+        <a href="#" class="btn btn-primary" style="margin-top: 8px">Choose file</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #fff7ed; border: 1px solid #fed7aa; font-size: 13px">
+        <span style="width: 8px; height: 8px; border-radius: 999px; background: #ea580c; flex-shrink: 0"></span>
+        <span>Last check: 3 rows need correction. Student IDs not found on rows 14, 22 and 31.</span>
+      </div>
+    </section>
+
+    <!-- FINAL EXAMS -->
+    <section id="finals" class="view card" style="padding: 26px; flex-direction: column; gap: 18px; border-color: #bcd3ef">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #1565c0">Final exams</span>
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">Upload exam results and rate each student</h2>
+        <span style="font-size: 13px; color: #4b5563">Choose the exam, upload the scores, then rate each student's punctuality, attendance and behaviour.</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <div style="border: 1px solid #1565c0; background: #f5f9ff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 700">Midterm exam</span>
+          <span style="font-size: 13px; color: #4b5563">Mid-point of the term · Form 4 East, Term 3</span>
+        </div>
+        <div style="border: 1px solid #d7dbe1; background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 700">End-of-term exam</span>
+          <span style="font-size: 13px; color: #4b5563">Final result · opens after midterm review</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; font-weight: 600; color: #4b5563">Subject</label><select class="sel"><option>Mathematics</option><option>English</option><option>Biology</option></select></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; font-weight: 600; color: #4b5563">Exam file</label><a href="#" class="btn btn-ghost" style="text-align: center">Upload exam Excel</a></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 15px; font-weight: 700">Student ratings · Midterm, Term 3</span>
+        <span style="font-size: 13px; color: #4b5563">Scale 1 (poor) to 5 (excellent)</span>
+      </div>
+      <table>
+        <thead><tr><th>Student</th><th>Punctuality</th><th>Behaviour</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Amina Wekesa</td><td><input class="rate" value="5"></td><td><input class="rate" value="4"></td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Rated</span></td></tr>
+          <tr><td>Brian Mwale</td><td><input class="rate" value="3"></td><td><input class="rate" value="4"></td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Rated</span></td></tr>
+          <tr><td>Chisomo Phiri</td><td><input class="rate"></td><td><input class="rate"></td><td><span class="pill" style="background: #fff7ed; color: #b45309">Not rated</span></td></tr>
+          <tr><td>Esther Banda</td><td><input class="rate" value="4"></td><td><input class="rate" value="5"></td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Rated</span></td></tr>
+        </tbody>
+      </table>
+      <div style="display: flex; justify-content: flex-end; gap: 10px">
+        <a href="#" class="btn btn-ghost">Save draft</a>
+        <a href="#" class="btn btn-primary">Submit ratings</a>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE (PER MONTH) -->
+    <section id="attendance" class="view card" style="padding: 26px; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #1565c0">Attendance</span>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 700">Monthly attendance · Form 4 East</h2>
+          <span style="font-size: 13px; color: #4b5563">Enter days present and days absent for each month. The system calculates the attendance summary used in the final grade.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; font-weight: 600; color: #4b5563">Month</label><select class="sel"><option>November 2026</option><option>October 2026</option><option>September 2026</option><option>August 2026</option></select></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+        <div style="background: #f5f9ff; border-radius: 10px; padding: 16px"><div class="stat-label">School days recorded</div><div class="stat-value" style="font-size: 22px">18</div></div>
+        <div style="background: #f5f9ff; border-radius: 10px; padding: 16px"><div class="stat-label">Class attendance</div><div class="stat-value" style="font-size: 22px">93%</div></div>
+        <div style="background: #fff7ed; border-radius: 10px; padding: 16px"><div class="stat-label">Students below 80%</div><div class="stat-value" style="font-size: 22px; color: #b45309">2</div></div>
+      </div>
+      <table>
+        <thead><tr><th>Student</th><th>Days present</th><th>Days absent</th><th>Attendance (calculated)</th></tr></thead>
+        <tbody>
+          <tr><td>Amina Wekesa</td><td><input class="rate" value="18"></td><td><input class="rate" value="0"></td><td><span class="pill" style="background: #e8f5ee; color: #15803d">100%</span></td></tr>
+          <tr><td>Brian Mwale</td><td><input class="rate" value="16"></td><td><input class="rate" value="2"></td><td><span class="pill" style="background: #e8f5ee; color: #15803d">89%</span></td></tr>
+          <tr><td>Chisomo Phiri</td><td><input class="rate" value="13"></td><td><input class="rate" value="5"></td><td><span class="pill" style="background: #fff1f0; color: #b42318">72%</span></td></tr>
+          <tr><td>Esther Banda</td><td><input class="rate" value="17"></td><td><input class="rate" value="1"></td><td><span class="pill" style="background: #e8f5ee; color: #15803d">94%</span></td></tr>
+        </tbody>
+      </table>
+      <div style="display: flex; justify-content: flex-end; gap: 10px">
+        <a href="#" class="btn btn-ghost">Save draft</a>
+        <a href="#" class="btn btn-primary">Save November attendance</a>
+      </div>
+    </section>
+
+    <!-- CLASSBOOK (TERM REGISTER) -->
+    <section id="classbook" class="view card" style="padding: 26px; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #1565c0">Classbook</span>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 700">Form 4 East · Term 3, 2026</h2>
+          <span style="font-size: 13px; color: #4b5563">Register of every student enrolled in this class for the term. 42 students registered.</span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-end">
+          <div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; font-weight: 600; color: #4b5563">Term</label><select class="sel"><option>Term 3, 2026</option><option>Term 2, 2026</option><option>Term 1, 2026</option></select></div>
+          <a href="#" class="btn btn-ghost">Print register</a>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #d7dbe1; border-radius: 10px">
+        <span style="color: #9aa4b2; font-size: 14px">Search students by name or admission number</span>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Admission no.</th><th>Full name</th><th>Parent / guardian</th><th>Attendance this term</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>KFS-2301</td><td>Amina Wekesa</td><td>Mrs. Wekesa</td><td>96%</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Registered</span></td></tr>
+          <tr><td>2</td><td>KFS-2302</td><td>Brian Mwale</td><td>Mr. Mwale</td><td>91%</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Registered</span></td></tr>
+          <tr><td>3</td><td>KFS-2303</td><td>Chisomo Phiri</td><td>Mrs. Phiri</td><td>84%</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Registered</span></td></tr>
+          <tr><td>4</td><td>KFS-2304</td><td>Esther Banda</td><td>Mr. Banda</td><td>95%</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Registered</span></td></tr>
+          <tr><td>5</td><td>KFS-2305</td><td>Grace Chirwa</td><td>Mrs. Chirwa</td><td>98%</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Registered</span></td></tr>
+          <tr><td>6</td><td>KFS-2306</td><td>Joseph Kamanga</td><td>Mr. Kamanga</td><td>89%</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Registered</span></td></tr>
+          <tr><td>7</td><td>KFS-2307</td><td>Lydia Nyirenda</td><td>Mrs. Nyirenda</td><td>93%</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Registered</span></td></tr>
+          <tr><td>8</td><td>KFS-2308</td><td>Peter Tembo</td><td>Mr. Tembo</td><td>87%</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Registered</span></td></tr>
+        </tbody>
+      </table>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #4b5563">
+        <span>Showing 1–8 of 42 students</span>
+        <span style="display: flex; gap: 8px"><a href="#" class="btn btn-ghost" style="padding: 6px 12px">Previous</a><a href="#" class="btn btn-ghost" style="padding: 6px 12px">Next</a></span>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="view card" style="padding: 26px; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700">Upload history</h2>
+      <table>
+        <thead><tr><th>Type</th><th>Subject</th><th>Month / Exam</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly</td><td>English</td><td>November</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Accepted</span></td></tr>
+          <tr><td>Monthly</td><td>Mathematics</td><td>November</td><td><span class="pill" style="background: #fff1f0; color: #b42318">3 rows flagged</span></td></tr>
+          <tr><td>Final · Midterm</td><td>Biology</td><td>Term 3</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Accepted</span></td></tr>
+          <tr><td>Final · Midterm</td><td>Kiswahili</td><td>Term 3</td><td><span class="pill" style="background: #eef2f7; color: #4b5563">Not uploaded</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- STUDENT REPORTS -->
+    <section id="reports" class="view card" style="padding: 26px; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700">Student reports · Form 4 East</h2>
+      <span style="font-size: 13px; color: #4b5563">Reports are generated from monthly assessments and final-exam ratings. Released reports are visible to parents and students.</span>
+      <table>
+        <thead><tr><th>Student</th><th>Overall average</th><th>Behaviour</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Amina Wekesa</td><td>78%</td><td>4.6 / 5</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Ready</span></td><td><a href="#" class="btn btn-ghost" style="padding: 7px 12px">Open</a></td></tr>
+          <tr><td>Brian Mwale</td><td>71%</td><td>4.0 / 5</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Ready</span></td><td><a href="#" class="btn btn-ghost" style="padding: 7px 12px">Open</a></td></tr>
+          <tr><td>Chisomo Phiri</td><td>64%</td><td>—</td><td><span class="pill" style="background: #fff7ed; color: #b45309">Awaiting ratings</span></td><td><a href="#" class="btn btn-ghost" style="padding: 7px 12px">Open</a></td></tr>
+          <tr><td>Esther Banda</td><td>82%</td><td>5.0 / 5</td><td><span class="pill" style="background: #e8f5ee; color: #15803d">Ready</span></td><td><a href="#" class="btn btn-ghost" style="padding: 7px 12px">Open</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
